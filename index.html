@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233f"><title>ChurchLive</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">✝ ChurchLive</div><span id="status">Internet-connected church platform</span></header>
+<main>
+<section id="auth" class="panel">
+<h1>Welcome to ChurchLive</h1><p>Create your church account or sign in.</p>
+<div class="tabs"><button id="showLogin" class="active">Login</button><button id="showRegister">Register Church</button></div>
+<form id="loginForm">
+<label>Email<input id="loginEmail" type="email" required autocomplete="email"></label>
+<label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+<button class="primary">Login</button>
+</form>
+<form id="registerForm" hidden>
+<label>Your full name<input id="fullName" required maxlength="100"></label>
+<label>Church name<input id="churchName" required maxlength="150"></label>
+<label>Church address<input id="churchAddress" required maxlength="250"></label>
+<label>Mobile number<input id="phone" required maxlength="30"></label>
+<label>Email<input id="registerEmail" type="email" required></label>
+<label>Password (minimum 6 characters)<input id="registerPassword" type="password" minlength="6" required></label>
+<button class="primary">Submit for Admin Approval</button>
+</form>
+<p id="authMessage" class="message" aria-live="polite"></p>
+</section>
+<section id="dashboard" hidden>
+<div class="welcome panel"><div><p class="eyebrow">CHURCH WORKSPACE</p><h1 id="welcomeTitle">Welcome</h1><p id="welcomeSub"></p></div><button id="logout" class="secondary">Sign out</button></div>
+<div class="grid">
+<article class="tile"><div class="tileicon">🎵</div><h2>Christian Bhajan</h2><p>Lyrics library — coming in Phase 2.</p></article>
+<article class="tile"><div class="tileicon">📖</div><h2>Holy Bible</h2><p>Bible search — coming in Phase 3.</p></article>
+<article class="tile"><div class="tileicon">📽️</div><h2>Live Projector</h2><p>Presentation control — coming in Phase 4.</p></article>
+<article class="tile"><div class="tileicon">🖼️</div><h2>Media Library</h2><p>Photo, video and audio — coming in Phase 5.</p></article>
+</div>
+<section id="adminPanel" class="panel" hidden><h2>Super Admin · Church Applications</h2><p>Review and approve church registrations.</p><div id="applications">Loading applications…</div></section>
+</section>
+</main>
+<footer>ChurchLive · Worship together, present with clarity.</footer>
+<script type="module" src="app.js"></script>
+</body></html>

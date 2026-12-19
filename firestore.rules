@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isSuperAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function approvedUser() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function sameChurch(churchId) {
+      return approvedUser() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.churchId == churchId;
+    }
+    match /applications/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid &&
+        request.resource.data.uid == uid && request.resource.data.status == "pending";
+      allow read: if isSuperAdmin() || (signedIn() && request.auth.uid == uid);
+      allow update, delete: if isSuperAdmin();
+    }
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /users/{uid} {
+      allow read: if isSuperAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update, delete: if isSuperAdmin();
+    }
+    match /churches/{churchId} {
+      allow read: if isSuperAdmin() || sameChurch(churchId);
+      allow create, update, delete: if isSuperAdmin();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
